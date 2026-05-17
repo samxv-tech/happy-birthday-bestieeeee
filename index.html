@@ -1,0 +1,441 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Bestiee 💜</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:linear-gradient(135deg,#2a0845,#6441a5,#9b59b6);
+    color:white;
+}
+
+.container{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.slide{
+    display:none;
+    width:100%;
+    max-width:430px;
+    min-height:560px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    border-radius:28px;
+    padding:30px 25px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    animation:fade 0.7s ease;
+    box-shadow:0 0 30px rgba(255,255,255,0.15);
+}
+
+.slide.active{
+    display:block;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+h1{
+    font-size:2rem;
+    color:#ffd6ff;
+    margin-top:10px;
+}
+
+h3{
+    color:#f3c8ff;
+    margin-top:10px;
+    font-size:1rem;
+}
+
+p{
+    margin-top:25px;
+    line-height:1.8;
+    font-size:1rem;
+}
+
+.btn{
+    margin-top:35px;
+    padding:13px 28px;
+    border:none;
+    border-radius:40px;
+    background:#f7c5ff;
+    color:#4b1368;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+    background:white;
+}
+
+.flowers{
+    font-size:2.2rem;
+}
+
+.bts{
+    margin-top:12px;
+    color:#ffdfff;
+    font-size:1rem;
+    font-weight:600;
+}
+
+.secret{
+    color:#ffe2ff;
+    font-size:1.2rem;
+    font-weight:600;
+}
+
+.bg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.bg span{
+    position:absolute;
+    animation:float 8s linear infinite;
+    opacity:0.25;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh) scale(0);
+    }
+    100%{
+        transform:translateY(-120vh) scale(1.5);
+    }
+}
+
+@media(max-width:480px){
+
+    .slide{
+        min-height:520px;
+    }
+
+    h1{
+        font-size:1.7rem;
+    }
+
+    p{
+        font-size:0.95rem;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+    <span style="left:10%; font-size:25px; animation-delay:0s;">💜</span>
+    <span style="left:25%; font-size:28px; animation-delay:2s;">🌷</span>
+    <span style="left:40%; font-size:22px; animation-delay:4s;">🪻</span>
+    <span style="left:60%; font-size:26px; animation-delay:1s;">💜</span>
+    <span style="left:80%; font-size:30px; animation-delay:3s;">🌸</span>
+</div>
+
+<div class="container" id="slidesContainer"></div>
+
+<script>
+
+const messages = [
+
+"happiest birthday to my fav gurlllll...🎀🫶🏻 ily so muchhhh...🥹🤌🏻",
+
+"aaj tumhara b'day h....bhaiiiiii itna excited hu tere liye ki puch hi na....",
+
+"tu mere liya kya h ye m shyd tumhe keh na pau ...kyuki shabdo m woh km pd jayega ....",
+
+"tu toh meri aadhi jn h ......pgliiiii...🥹🫶🏻",
+
+"khud ke zindagi se zyada tumhe pyr karta hu bs dikhane m accha nhi hu.....",
+
+"tu jitni soch bhi na sake uthni pyaari h tu mere liye.....",
+
+"na shabdo m baya kr pau na... asliyat m dikha pau....😭🤌🏻",
+
+"tu na ho toh meri puri zindagi aadhi adhuri h ab....",
+
+"chahe koi aaye naa aaye tu chahiye hi chahiye mujhe....ab 🫠🫶🏻",
+
+"kabhi socha nhi tha ki itni rude aur khadoos hoke...kisi ke liye bdl paunga......",
+
+"ksm se bht bura tha m 🙂....",
+
+"zindagi m ye bhi socha tha ki ab koi dost bhi nhi bnaunga...",
+
+"lekin phir tune entry mr di zindagi m.....",
+
+"ab toh bhaiiii tu bhaaga bhi de toh tujhse dur na hounga m....😭🤌🏻",
+
+"hamesha chipka rahunga tumhare sth...",
+
+"mere liye tu hamesha bhen rahegi...i agree hm bff h...",
+
+"lekin bhaiiii tu usse bhi zyada mera pariwar h...meri pyaari behnaaaa h....",
+
+"jiske bina m kabhi apni zindagi soch bhi na saku .....",
+
+"normally toh mujhe kuch psnd hi nhi h...lekin tere saath hr cheez psnd aajati h ..😭",
+
+"tumhare saang puri umr beethane ka mnn h....",
+
+"tumse bt karna psnd h...tumhe chidana psnd h ...tumhe pyr karna psnd h ......",
+
+"tumhari pyaari pyaari bk bk sunna psnd h...tumhe dekhna psnd h.....",
+
+"tumhari ek notification dikhe toh dil ko khushi milti h.....",
+
+"tumhe kabhi udaas dekhu toh aadhi duniya khtm ho jati h meri....",
+
+"tu kya h .....ye shyd m kabhi tumhe mehsoos na kr pau lekin...",
+
+"tu hamesha mere liye hr cheez se bd kr rahegi...",
+
+"teri jagah kya teri parchai bhi koi nhi le sakta.....",
+
+"tysm for accepting me....🫶🏻",
+
+"tysm mujh m sirf acchai dekhne ke liye....",
+
+"tysm hamesha mujhe pyr karne ke liye...",
+
+"tysm hamesha meri care krne ke liye...",
+
+"tysm mujhe....apna manne ke liye.....🥹🌸",
+
+"mujhe ye nhi pta ki tune kis umeed se mujh jaise ek ajnabi ko trust kiya...",
+
+"lekin i promise..i will never hurt you even with a word...",
+
+"i will never leave you even at your worst...",
+
+"i will never let you suffer alone in your hard times...",
+
+"i will never ever stop loving you even if i die...",
+
+"i will never let you feel unwanted...🫠🫶🏻",
+
+"agar hmari ladai ho bhi jaye toh...tumhe mana ne ke liye hzr maafi bhi maang lunga.....",
+
+"lekin tujhe kabhi apne se dur nhi hone dunga...",
+
+"hn tujhe khone se bht darta hu....🥹",
+
+"m waise apni feelings share karne ki aadat toh nhi h...",
+
+"lekin hn...bhaiii tujhe khone se bht bht darta hu m.....😭🤌🏻",
+
+"i wanna stay with you forever....",
+
+"i hope ki hmari dosti itni gehri ho ki....mrne ke bd bhi ye khtm na ho....",
+
+"tumhe khone se accha khud ko kho dena h....",
+
+"kyuki....ek trh se tu meri human medicine h....🫠",
+
+"tumhe dekh ke khush ho jata hu...tumse bt kru toh ...phir kya btau......peace .....h sukoon h....",
+
+"ek br tumse milna h...🥹🫶🏻",
+
+"jaise baakiya apni bff ke saath msti mzk krte h mujhe bhi karna h...",
+
+"tumhe pareshan karna h tumhe chidana h tumhare saath ghumna h...",
+
+"tumhare saath waqt guzarna h...",
+
+"tumhe saamne se pyr karna h ...tumhe khush rakhna h...",
+
+"i promise ki tumhare alawa mere zindagi m ab koi bff nhi hoga...🫠🫶🏻",
+
+"aur teri jagah kabhi koi nhi le payega....",
+
+"ya toh tu ya phir koi nhi...🥹",
+
+"princess treatment dunga aapko m didi 🐣💞🫶🏻",
+
+"ab ye dosti kiya hi h toh tumhe puri umr sehna padega mujhe 😂🙏🏻",
+
+"tu dekhti ja kya kya surprise kiya h maine........",
+
+"countdown kiya h maine...... paragraphs h....qr code h....story h.....",
+
+"in this most precious day i want to make you realise how special and precious you are.......",
+
+"but i got the most prettiest gift i have ever received.....'YOU'😭🤌🏻🐣",
+
+"kitni pyaari ho aap meri bestie ji....",
+
+"happiest birthday to you....may god bless your life with everlasting happiness stay happy and healthy always.... 🌸",
+
+"ily bruhhhhhhh....i love you so much.....🥹🫶🏻",
+
+"kitna bhi pyr karlu ye dil bharta hi nhi h...",
+
+"puri umr aapka gulam bnke reh lunga meri bestie ji 🎀💞",
+
+"mai ek healer hu lekin ....tu meri healer hai......",
+
+"tumse ek sec bt karu ya phir tumhe ek br dekhu....toh hi meri saari stress chali jati h...",
+
+"tum woh pehli insaan ho jisne mujhe pyaar ke layak samjha....",
+
+"jab sabne mujhe dur kiya tha tab tune mujhe kareeb kiya sambhala....",
+
+"tune mujhe asli dosti kya h ye sikhayi....🌸",
+
+"mere paas aajana m aapko....rani ki tarah rakh lunga....meri behnaaaaaaaa 😙🖤🫶🏻",
+
+"hamari dosti itni gehri ho ki....waqt tumhara ho aur maut mera......",
+
+"i love you sooooooooooooooooooooooooooo muchhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh 😭🫶🏻🌸"
+
+];
+
+const container = document.getElementById("slidesContainer");
+
+messages.forEach((msg,index)=>{
+
+container.innerHTML += `
+
+<div class="slide ${index===0 ? 'active' : ''}">
+
+<div class="flowers">🌷 🪻 💜</div>
+
+<h1>Happy Birthday Bestiee 💜</h1>
+
+<h3>Part ${index+1}</h3>
+
+<div class="bts">
+💜 BTS ARMY FOREVER 💜
+</div>
+
+<p>${msg}</p>
+
+${
+index < messages.length-1
+?
+`<button class="btn" onclick="nextSlide()">Next 💜</button>`
+:
+`<button class="btn" onclick="secretMessage()">Open Secret 🎁</button>`
+}
+
+</div>
+
+`;
+
+});
+
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+
+function nextSlide(){
+
+slides[currentSlide].classList.remove("active");
+
+currentSlide++;
+
+slides[currentSlide].classList.add("active");
+
+confetti({
+particleCount:120,
+spread:90,
+origin:{y:0.6}
+});
+
+}
+
+function secretMessage(){
+
+confetti({
+particleCount:400,
+spread:180,
+origin:{y:0.6}
+});
+
+setTimeout(()=>{
+
+document.body.innerHTML = `
+
+<div class="container">
+
+<div class="slide active">
+
+<div class="flowers">🌷 🪻 💜</div>
+
+<h1>Secret Message 🤫</h1>
+
+<div class="bts">
+💜 BORAHAE 💜
+</div>
+
+<p class="secret">
+
+No matter what happens...<br><br>
+
+I will always stay with you 🥹🫶🏻💜<br><br>
+
+You are my comfort person...<br><br>
+
+my prettiest gift...<br><br>
+
+my favorite notification... 🌸
+
+</p>
+
+<p style="margin-top:25px;">
+Forever your tiny annoying bestie 🎀
+</p>
+
+</div>
+
+</div>
+
+`;
+
+},1200);
+
+}
+
+</script>
+
+</body>
+</html>
